@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grade Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input {
+            padding: 8px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Grade Calculator</h2>
+
+    <label for="score">Enter Score (0–100):</label>
+    <input type="number" id="score" min="0" max="100" placeholder="Enter your score">
+
+    <br><br>
+
+    <button onclick="calculateGrade()">Calculate Grade</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculateGrade() {
+            let score = parseFloat(document.getElementById("score").value);
+            let grade = "";
+
+            if (isNaN(score) || score < 0 || score > 100) {
+                grade = "Please enter a valid score between 0 and 100!";
+            } else {
+                if (score >= 90) {
+                    grade = "A";
+                } else if (score >= 80) {
+                    grade = "B";
+                } else if (score >= 70) {
+                    grade = "C";
+                } else if (score >= 60) {
+                    grade = "D";
+                } else {
+                    grade = "F";
+                }
+            }
+
+            document.getElementById("result").textContent = "Grade: " + grade;
+        }
+    </script>
+
+</body>
+</html>
